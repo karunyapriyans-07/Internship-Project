@@ -5,15 +5,15 @@ ShelfLife is a Flask-based web application designed to help users manage and tra
 
 ## Features
 
-- 🔐 User Registration and Login
-- 📦 Add, Edit, Search, and Delete Products
-- 🔄 Track Product Return Deadlines
-- 🛡️ Track Warranty Periods
-- 🔔 Return and Warranty Alerts
-- 📊 Spending and Category Analytics
-- 📈 Interactive Charts
-- 📄 Export Product Data as CSV
-- 👤 User Profile and Settings
+-  User Registration and Login
+-  Add, Edit, Search, and Delete Products
+-  Track Product Return Deadlines
+-  Track Warranty Periods
+-  Return and Warranty Alerts
+-  Spending and Category Analytics
+-  Interactive Charts
+-  Export Product Data as CSV
+-  User Profile and Settings
 
 ## How It Works
 
