@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Home - ShelfLife{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+
+    <h1>Welcome to ShelfLife</h1>
+
+    <p>
+        Track your purchases, return deadlines,
+        and warranty periods in one place.
+    </p>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        Go to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

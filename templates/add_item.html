@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Product - ShelfLife
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <h1>
+                Add Product
+            </h1>
+
+            <p>
+                Add details about your purchased product.
+            </p>
+
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+        {% for message in messages %}
+
+        <div class="flash-message">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <form action="{{ url_for('add_item') }}" method="POST">
+
+            <div class="form-group">
+
+                <label for="product_name">
+                    Product Name
+                </label>
+
+                <input type="text" id="product_name" name="product_name" placeholder="Example: Laptop" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="store_name">
+                    Store Name
+                </label>
+
+                <input type="text" id="store_name" name="store_name" placeholder="Example: Amazon" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select id="category" name="category" required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Electronics">
+                        Electronics
+                    </option>
+
+                    <option value="Appliances">
+                        Appliances
+                    </option>
+
+                    <option value="Furniture">
+                        Furniture
+                    </option>
+
+                    <option value="Clothing">
+                        Clothing
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="price">
+                    Price
+                </label>
+
+                <input type="number" id="price" name="price" placeholder="Example: 45000" min="0.01" step="0.01"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="purchase_date">
+                    Purchase Date
+                </label>
+
+                <input type="date" id="purchase_date" name="purchase_date" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="return_window_days">
+                    Return Window (Days)
+                </label>
+
+                <input type="number" id="return_window_days" name="return_window_days" placeholder="Example: 7" min="0"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="warranty_months">
+                    Warranty Period (Months)
+                </label>
+
+                <input type="number" id="warranty_months" name="warranty_months" placeholder="Example: 12" min="0"
+                    required>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="submit" class="button">
+                    Add Product
+                </button>
+
+
+                <a href="{{ url_for('dashboard') }}" class="cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

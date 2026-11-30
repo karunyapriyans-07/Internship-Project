@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Profile - ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="page-header">
+
+        <div>
+            <h1>
+                My Profile
+            </h1>
+
+            <p>
+                View and manage your ShelfLife account information.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="profile-top">
+
+            <div class="large-avatar">
+                {{ user["name"][0].upper() }}
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ user["name"] }}
+                </h2>
+
+                <p>
+                    {{ user["email"] }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="profile-information">
+
+            <div class="profile-field">
+
+                <label>
+                    Full Name
+                </label>
+
+                <p>
+                    {{ user["name"] }}
+                </p>
+
+            </div>
+
+
+            <div class="profile-field">
+
+                <label>
+                    Email Address
+                </label>
+
+                <p>
+                    {{ user["email"] }}
+                </p>
+
+            </div>
+
+
+            <div class="profile-field">
+
+                <label>
+                    Account ID
+                </label>
+
+                <p>
+                    #{{ user["id"] }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-actions">
+
+            <a href="{{ url_for('edit_profile') }}" class="button">
+
+                ✏️ Edit Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

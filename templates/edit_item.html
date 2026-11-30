@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Product - ShelfLife
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Edit Product</h1>
+
+    <form method="POST" action="{{ url_for('edit_item', item_id=item['id']) }}">
+
+        <div class="form-group">
+
+            <label>
+                Product Name
+            </label>
+
+            <input type="text" name="product_name" value="{{ item['product_name'] }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Store Name
+            </label>
+
+            <input type="text" name="store_name" value="{{ item['store_name'] }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Category
+            </label>
+
+            <select name="category" required>
+
+                <option value="Electronics" {% if item['category']=='Electronics' %}selected{% endif %}>
+                    Electronics
+                </option>
+
+                <option value="Appliances" {% if item['category']=='Appliances' %}selected{% endif %}>
+                    Appliances
+                </option>
+
+                <option value="Furniture" {% if item['category']=='Furniture' %}selected{% endif %}>
+                    Furniture
+                </option>
+
+                <option value="Clothing" {% if item['category']=='Clothing' %}selected{% endif %}>
+                    Clothing
+                </option>
+
+                <option value="Other" {% if item['category']=='Other' %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Purchase Price (₹)
+            </label>
+
+            <input type="number" name="price" min="1" step="0.01" value="{{ item['price'] }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Purchase Date
+            </label>
+
+            <input type="date" name="purchase_date" value="{{ item['purchase_date'] }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Return Window (Days)
+            </label>
+
+            <input type="number" name="return_window_days" min="0" value="{{ item['return_window_days'] }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Warranty Period (Months)
+            </label>
+
+            <input type="number" name="warranty_months" min="0" value="{{ item['warranty_months'] }}" required>
+
+        </div>
+
+
+        <button type="submit" class="button">
+            Update Product
+        </button>
+
+        <a href="{{ url_for('dashboard') }}" class="cancel-button">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

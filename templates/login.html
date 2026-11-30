@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - ShelfLife
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+
+            <div class="logo-box">
+                SL
+            </div>
+
+            <h1>
+                Welcome Back
+            </h1>
+
+            <p>
+                Login to your ShelfLife account
+            </p>
+
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            </div>
+            <button type="submit" class="auth-button">
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+
+            <p>
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create Account
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

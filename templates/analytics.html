@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analytics - ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+
+        <div>
+            <h1>
+                Analytics
+            </h1>
+
+            <p>
+                Understand your spending and product categories.
+            </p>
+        </div>
+
+        <div class="dashboard-actions">
+
+            <a href="{{ url_for('dashboard') }}" class="export-button">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('export_csv') }}" class="export-button">
+                ↓ Export CSV
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📦
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Total Products
+                </p>
+
+                <h2>
+                    {{ category_counts.values() | sum }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                💰
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Total Spending
+                </p>
+
+                <h2>
+                    ₹{{ "%.2f"|format(category_spending.values() | sum) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📊
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Categories
+                </p>
+
+                <h2>
+                    {{ category_counts | length }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="analytics-grid">
+
+        <div class="chart-section">
+
+            <div class="chart-header">
+
+                <h2>
+                    Products by Category
+                </h2>
+
+                <p>
+                    See how your products are distributed.
+                </p>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas id="analyticsCategoryChart"></canvas>
+
+            </div>
+
+        </div>
+        <div class="chart-section">
+
+            <div class="chart-header">
+
+                <h2>
+                    Spending by Category
+                </h2>
+
+                <p>
+                    Compare how much you spent in each category.
+                </p>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas id="analyticsSpendingChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="products-section">
+
+        <div class="products-heading">
+
+            <div>
+
+                <h2>
+                    Category Breakdown
+                </h2>
+
+                <p>
+                    Detailed view of your spending.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="analytics-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Products
+                        </th>
+
+                        <th>
+                            Total Spending
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for category, count in category_counts.items() %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ category }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ count }}
+                        </td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(category_spending.get(category, 0)) }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="3">
+                            No products available for analytics.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="analyticsData" data-category-counts='{{ category_counts | tojson }}'
+    data-category-spending='{{ category_spending | tojson }}'>
+</div>
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dataElement =
+            document.getElementById("analyticsData");
+
+
+        if (!dataElement) {
+            return;
+        }
+
+
+        const categoryCounts =
+            JSON.parse(
+                dataElement.dataset.categoryCounts
+            );
+
+
+        const categorySpending =
+            JSON.parse(
+                dataElement.dataset.categorySpending
+            );
+
+
+        const categories =
+            Object.keys(categoryCounts);
+
+
+        const productCounts =
+            Object.values(categoryCounts);
+
+
+        const spendingValues =
+            Object.values(categorySpending);
+
+        const categoryCanvas =
+            document.getElementById(
+                "analyticsCategoryChart"
+            );
+
+
+        if (categoryCanvas) {
+
+            new Chart(categoryCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: categories,
+
+                    datasets: [{
+
+                        label: "Products",
+
+                        data: productCounts,
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+
+                            position: "bottom"
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+        const spendingCanvas =
+            document.getElementById(
+                "analyticsSpendingChart"
+            );
+
+
+        if (spendingCanvas) {
+
+            new Chart(spendingCanvas, {
+
+                type: "bar",
+
+                data: {
+
+                    labels: categories,
+
+                    datasets: [{
+
+                        label: "Spending (₹)",
+
+                        data: spendingValues,
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true
+
+                        }
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+
+                            display: true
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

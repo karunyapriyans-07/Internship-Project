@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}
+Products - ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Products
+        </h1>
+
+        <p>
+            Manage all your purchased products.
+        </p>
+
+    </div>
+
+
+    <a href="{{ url_for('add_item') }}" class="button">
+        + Add Product
+    </a>
+
+</div>
+
+<div class="search-section">
+
+    <div class="search-box">
+
+        <span class="search-icon">
+            🔍
+        </span>
+
+        <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+
+    </div>
+
+
+    <select id="categoryFilter" onchange="filterProducts()">
+
+        <option value="all">
+            All Categories
+        </option>
+
+        <option value="Electronics">
+            Electronics
+        </option>
+
+        <option value="Appliances">
+            Appliances
+        </option>
+
+        <option value="Furniture">
+            Furniture
+        </option>
+
+        <option value="Clothing">
+            Clothing
+        </option>
+
+        <option value="Gadgets">
+            Gadgets
+        </option>
+
+        <option value="Other">
+            Other
+        </option>
+
+    </select>
+
+</div>
+
+{% if items %}
+
+<div class="product-grid" id="productGrid">
+
+    {% for item in items %}
+
+    <div class="product-card" data-name="{{ item['product_name']|lower }}" data-category="{{ item['category'] }}">
+
+        <div class="product-card-header">
+
+            <h2>
+                {{ item["product_name"] }}
+            </h2>
+
+            <span class="category-badge">
+                {{ item["category"] }}
+            </span>
+
+        </div>
+
+
+        <p>
+            <strong>Store:</strong>
+            {{ item["store_name"] }}
+        </p>
+
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ "%.2f"|format(item["price"]) }}
+        </p>
+
+
+        <p>
+            <strong>Purchase Date:</strong>
+            {{ item["purchase_date"] }}
+        </p>
+
+
+        <p>
+            <strong>Return:</strong>
+            {{ item["return_window_days"] }} days
+        </p>
+
+
+        <p>
+            <strong>Warranty:</strong>
+            {{ item["warranty_months"] }} months
+        </p>
+
+        <div class="card-actions">
+
+            <a href="{{ url_for('edit_item', item_id=item['id']) }}" class="edit-button">
+
+                Edit
+
+            </a>
+
+
+            <form action="{{ url_for('delete_item', item_id=item['id']) }}" method="POST"
+                onsubmit="return confirm('Delete this product?');">
+
+                <button type="submit" class="delete-button">
+
+                    Delete
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div id="noSearchResults" class="empty-state" style="display: none;">
+
+    <h2>
+        No products found
+    </h2>
+
+    <p>
+        Try another product name or category.
+    </p>
+
+</div>
+
+
+{% else %}
+
+<div class="empty-state">
+
+    <h2>
+        No products yet
+    </h2>
+
+    <p>
+        Add your first product to start tracking it.
+    </p>
+
+    <a href="{{ url_for('add_item') }}" class="button">
+
+        + Add Product
+
+    </a>
+
+</div>
+
+{% endif %}
+
+
+{% endblock %}

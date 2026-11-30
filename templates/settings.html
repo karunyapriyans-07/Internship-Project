@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}
+Settings - ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+                Settings
+            </h1>
+
+            <p>
+                Manage your ShelfLife account and preferences.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="settings-grid">
+
+        <div class="settings-card">
+
+            <div class="settings-icon">
+                👤
+            </div>
+
+            <div>
+
+                <h2>
+                    Account
+                </h2>
+
+                <p>
+                    Name: {{ session.get("user_name") }}
+                </p>
+
+                <p>
+                    Email: {{ session.get("user_email") }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="settings-card">
+
+            <div class="settings-icon">
+                📦
+            </div>
+
+            <div>
+
+                <h2>
+                    Product Tracking
+                </h2>
+
+                <p>
+                    Your products are stored securely in your ShelfLife account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="settings-card">
+
+            <div class="settings-icon">
+                🔔
+            </div>
+
+            <div>
+
+                <h2>
+                    Alerts
+                </h2>
+
+                <p>
+                    ShelfLife tracks return deadlines and warranty expiry dates.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="settings-card">
+
+            <div class="settings-icon">
+                🔐
+            </div>
+
+            <div>
+
+                <h2>
+                    Account Security
+                </h2>
+
+                <p>
+                    Your account requires login to access your product data.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

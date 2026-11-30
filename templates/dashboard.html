@@ -1,0 +1,689 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard - ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+                My Products
+            </h1>
+
+            <p>
+                Track your purchases, return deadlines and warranties.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-actions">
+
+            <a href="{{ url_for('add_item') }}" class="button">
+                + Add Product
+            </a>
+
+            <a href="{{ url_for('export_csv') }}" class="export-button">
+                ↓ Export CSV
+            </a>
+
+        </div>
+
+    </div>
+    {% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div class="flash-message">
+        {{ message }}
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+    {% endwith %}
+
+    <div class="dashboard-layout">
+
+        <aside class="features-box">
+
+            <h2>
+                🧩 ShelfLife Features
+            </h2>
+
+            <p class="features-intro">
+                Everything you can manage with ShelfLife.
+            </p>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    📦
+                </div>
+
+                <div>
+                    <h3>
+                        Product Tracking
+                    </h3>
+
+                    <p>
+                        Keep all your purchased products in one place.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    💰
+                </div>
+
+                <div>
+                    <h3>
+                        Purchase Value
+                    </h3>
+
+                    <p>
+                        Track the price you paid for each product.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    🔄
+                </div>
+
+                <div>
+                    <h3>
+                        Return Tracking
+                    </h3>
+
+                    <p>
+                        Know when your product return window ends.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    🛡️
+                </div>
+
+                <div>
+                    <h3>
+                        Warranty Tracking
+                    </h3>
+
+                    <p>
+                        Keep track of warranty periods and expiry.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    🔔
+                </div>
+
+                <div>
+                    <h3>
+                        Expiry Alerts
+                    </h3>
+
+                    <p>
+                        Get warnings before returns and warranties expire.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    🔧
+                </div>
+
+                <div>
+                    <h3>
+                        Maintenance History
+                    </h3>
+
+                    <p>
+                        Keep track of product servicing and maintenance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <div>
+                    <h3>
+                        Category Analysis
+                    </h3>
+
+                    <p>
+                        View your products based on categories.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-item">
+
+                <div class="feature-icon">
+                    📄
+                </div>
+
+                <div>
+                    <h3>
+                        CSV Export
+                    </h3>
+
+                    <p>
+                        Export your product information whenever needed.
+                    </p>
+                </div>
+
+            </div>
+
+        </aside>
+        <main class="dashboard-main">
+
+            <div class="urgent-section">
+
+                <div class="urgent-header">
+
+                    <h2>
+                        ⚠ Urgent Warnings
+                    </h2>
+
+                    <p>
+                        Only important return and warranty alerts are shown here.
+                    </p>
+
+                </div>
+
+
+                <div class="urgent-alerts">
+
+                    {% set ns = namespace(has_urgent=false) %}
+
+
+                    {% for alert in alerts %}
+                    {% if alert.return_days_left <= 3 %} {% set ns.has_urgent=true %} <div class="urgent-alert">
+
+                        <div class="urgent-alert-icon">
+                            ⚠
+                        </div>
+
+
+                        <div class="urgent-alert-content">
+
+                            <h3>
+                                {{ alert.product_name }}
+                            </h3>
+
+                            <p>
+                                {{ alert.return_status }}
+                            </p>
+
+                        </div>
+
+
+                        <span class="urgent-type">
+                            Return
+                        </span>
+
+                </div>
+
+                {% endif %}
+
+                {% if alert.warranty_days_left <= 7 %} {% set ns.has_urgent=true %} <div class="urgent-alert">
+
+                    <div class="urgent-alert-icon">
+                        ⚠
+                    </div>
+
+
+                    <div class="urgent-alert-content">
+
+                        <h3>
+                            {{ alert.product_name }}
+                        </h3>
+
+                        <p>
+                            {{ alert.warranty_status }}
+                        </p>
+
+                    </div>
+
+
+                    <span class="urgent-type">
+                        Warranty
+                    </span>
+
+            </div>
+
+            {% endif %}
+
+            {% endfor %}
+
+            {% if not ns.has_urgent %}
+
+            <div class="no-urgent-alerts">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3>
+                        No urgent alerts
+                    </h3>
+
+                    <p>
+                        Your return and warranty deadlines are currently safe.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+    </div>
+
+</div>
+<div class="product-search-section">
+
+    <div class="search-header">
+
+        <h2>
+            🔍 Search Products
+        </h2>
+
+        <p>
+            Find and manage your purchased products.
+        </p>
+
+    </div>
+
+
+    <div class="search-controls">
+
+
+        <div class="search-input-wrapper">
+
+            <span class="search-icon">
+                🔍
+            </span>
+
+            <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+
+        </div>
+
+
+        <select id="categoryFilter" onchange="filterProducts()">
+
+            <option value="all">
+                All Categories
+            </option>
+
+            <option value="Electronics">
+                Electronics
+            </option>
+
+            <option value="Appliances">
+                Appliances
+            </option>
+
+            <option value="Furniture">
+                Furniture
+            </option>
+
+            <option value="Clothing">
+                Clothing
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+{% if items %}
+
+<div class="products-section">
+
+    <div class="products-heading">
+
+        <div>
+
+            <h2>
+                📦 My Products
+            </h2>
+
+            <p>
+                Your saved purchases
+            </p>
+
+        </div>
+
+
+        <span class="product-count">
+
+            {{ items|length }}
+
+            product{% if items|length != 1 %}s{% endif %}
+
+        </span>
+
+    </div>
+
+
+
+    <div class="product-grid" id="productGrid">
+
+
+        {% for item in items %}
+
+
+        <div class="product-card" data-category="{{ item['category'] }}" data-name="{{ item['product_name'] }}">
+
+            <div class="product-card-header">
+
+                <div>
+
+                    <h2>
+                        {{ item['product_name'] }}
+                    </h2>
+
+                    <span class="category-badge">
+                        {{ item['category'] }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="product-details">
+
+                <p>
+
+                    <strong>
+                        Store:
+                    </strong>
+
+                    {{ item['store_name'] }}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Price:
+                    </strong>
+
+                    ₹{{ "%.2f"|format(item['price']) }}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Purchase Date:
+                    </strong>
+
+                    {{ item['purchase_date'] }}
+
+                </p>
+
+
+                <div class="product-divider">
+                </div>
+
+
+                <p>
+
+                    <strong>
+                        Return Window:
+                    </strong>
+
+                    {{ item['return_window_days'] }}
+                    days
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Warranty:
+                    </strong>
+
+                    {{ item['warranty_months'] }}
+                    months
+
+                </p>
+
+            </div>
+            <div class="card-actions">
+
+
+                <a href="{{ url_for('edit_item', item_id=item['id']) }}" class="edit-button">
+                    Edit
+                </a>
+
+
+                <form action="{{ url_for('delete_item', item_id=item['id']) }}" method="POST"
+                    onsubmit="return confirm('Delete this product?');">
+
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+        📦
+    </div>
+
+    <h2>
+        No products yet
+    </h2>
+
+    <p>
+        Add your first purchased product
+        to start tracking it.
+    </p>
+
+    <a href="{{ url_for('add_item') }}" class="button">
+        + Add Product
+    </a>
+
+</div>
+
+
+{% endif %}
+
+<div class="chart-section">
+
+    <div class="chart-header">
+
+        <h2>
+            📊 Products by Category
+        </h2>
+
+        <p>
+            Overview of your products based on category.
+        </p>
+
+    </div>
+    <div id="categoryChartData" data-category-counts='{{ category_counts | tojson | safe }}'>
+    </div>
+
+
+    <div class="chart-container">
+
+        <canvas id="categoryChart"></canvas>
+
+    </div>
+
+</div>
+
+<div class="summary-section">
+
+    <h2>
+        📈 Quick Summary
+    </h2>
+
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                📦
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Total Products
+                </p>
+
+                <h2>
+                    {{ items|length }}
+                </h2>
+
+            </div>
+
+        </div>
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                💰
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Total Purchase Value
+                </p>
+
+                <h2>
+                    ₹{{ "%.2f"|format(items|sum(attribute="price")) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🛡️
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Active Warranties
+                </p>
+
+                <h2>
+                    {{ items|selectattr("warranty_months", "gt", 0)|list|length }}
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🔄
+            </div>
+
+            <div>
+
+                <p class="summary-label">
+                    Return Windows
+                </p>
+
+                <h2>
+                    {{ items|selectattr("return_window_days", "gt", 0)|list|length }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</main>
+
+</div>
+
+</div>
+
+{% endblock %}

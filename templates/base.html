@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+        ShelfLife
+        {% endblock %}
+
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    {% if session.get("user_id") %}
+
+    <!-- =====================================================
+     LOGGED-IN LAYOUT
+===================================================== -->
+
+    <div class="app-layout">
+
+
+        <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+        <aside class="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="sidebar-logo">
+
+                <div class="logo-box">
+                    SL
+                </div>
+
+                <div>
+
+                    <h2>
+                        ShelfLife
+                    </h2>
+
+                    <span>
+                        Smart Tracker
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+             MAIN NAVIGATION
+        ================================================== -->
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+
+                    <span>🏠</span>
+                    Dashboard
+
+                </a>
+
+
+                <a href="{{ url_for('products') }}" class="sidebar-link">
+
+                    <span>📦</span>
+                    Products
+
+                </a>
+
+
+                <a href="{{ url_for('add_item') }}" class="sidebar-link">
+
+                    <span>➕</span>
+                    Add Product
+
+                </a>
+
+
+                <a href="{{ url_for('returns') }}" class="sidebar-link">
+
+                    <span>🔄</span>
+                    Returns
+
+                </a>
+
+
+                <a href="{{ url_for('warranty') }}" class="sidebar-link">
+
+                    <span>🛡️</span>
+                    Warranty
+
+                </a>
+
+
+                <a href="{{ url_for('analytics') }}" class="sidebar-link">
+
+                    <span>📊</span>
+                    Analytics
+
+                </a>
+
+
+                <a href="{{ url_for('settings') }}" class="sidebar-link">
+
+                    <span>⚙️</span>
+                    Settings
+
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+             USER + LOGOUT
+        ================================================== -->
+
+            <div class="sidebar-bottom">
+
+
+                <!-- PROFILE -->
+
+                <a href="{{ url_for('profile') }}" class="user-card">
+
+                    <div class="user-avatar">
+
+                        {{ session.get("user_name", "U")[0].upper() }}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ session.get("user_name") }}
+                        </strong>
+
+                        <small>
+                            {{ session.get("user_email") }}
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+                <!-- LOGOUT -->
+
+                <a href="{{ url_for('logout') }}" class="sidebar-link logout-link">
+
+                    <span>🚪</span>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- =================================================
+         MAIN AREA
+    ================================================== -->
+
+        <div class="main-area">
+
+            <main class="main-content">
+
+
+                {% else %}
+
+
+                <!-- =====================================================
+     LOGGED-OUT NAVBAR
+===================================================== -->
+
+                <nav class="navbar">
+
+
+                    <div class="logo">
+
+                        <div class="logo-box">
+                            SL
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                ShelfLife
+                            </strong>
+
+                            <small>
+                                Smart Tracker
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="nav-links">
+
+                        <a href="{{ url_for('home') }}">
+                            Home
+                        </a>
+
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+
+                        <a href="{{ url_for('login') }}">
+                            Login
+                        </a>
+
+                        <a href="{{ url_for('register') }}">
+                            Get Started
+                        </a>
+
+                    </div>
+
+                </nav>
+
+
+                <main class="main-content">
+
+
+                    {% endif %}
+
+
+                    <!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+                    {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                    {% for message in messages %}
+
+                    <div class="flash-message">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- =====================================================
+     PAGE CONTENT
+===================================================== -->
+
+                    {% block content %}
+
+                    {% endblock %}
+
+
+                    <!-- =====================================================
+     CLOSE LOGGED-IN LAYOUT
+===================================================== -->
+
+                    {% if session.get("user_id") %}
+
+
+                </main>
+
+
+                <footer class="footer">
+
+                    <p>
+
+                        © 2026 ShelfLife.
+                        Track it. Protect it. Remember it.
+
+                    </p>
+
+                </footer>
+
+
+        </div>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =====================================================
+     CLOSE LOGGED-OUT LAYOUT
+===================================================== -->
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+
+            © 2026 ShelfLife.
+            Track it. Protect it. Remember it.
+
+        </p>
+
+    </footer>
+
+
+    {% endif %}
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+</body>
+
+</html>
