@@ -183,8 +183,6 @@ def dashboard():
         """,
         (user_id,)
     ).fetchall()
-
-    # Get category counts
     category_rows = connection.execute(
         """
         SELECT
@@ -431,11 +429,6 @@ def edit_item(item_id):
         flash("Product not found.")
 
         return redirect(url_for("products"))
-
-
-    # -----------------------------------------------------
-    # UPDATE PRODUCT
-    # -----------------------------------------------------
 
     if request.method == "POST":
 
